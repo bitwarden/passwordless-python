@@ -8,7 +8,7 @@ This example uses *StreamLit* and provides UI to interact with
 the [Passwordless Python SDK][passwordless-python-sdk] to the *Passwordless API*.
 
 Python 3.9 or newer is required to run the application.
-For frontend, install Node.
+For frontend, install Node 22 or newer and enable [Corepack][corepack] (`corepack enable`), which provides the pinned pnpm version. Node 25 and newer no longer bundle Corepack; install it first with `npm install -g corepack`.
 
 Install [Poetry][poetry] if not already installed.
 
@@ -23,8 +23,8 @@ Install dependencies: `poetry install --with dev`
 3. Build the application:
    ```
    cd passwordless_auth/frontend
-   npm install
-   npm run build
+   pnpm install --frozen-lockfile
+   pnpm run build
    ```
 4. Start the application `poetry run streamlit run app.py`
 5. The application will now listen on port `8501` e.g. http://localhost:8501, where you can *Sign In* and *Register*
@@ -45,3 +45,4 @@ Note: WebAuthn will only work with `https://` scheme with a valid, trusted certi
 [passwordless-python-sdk]:https://github.com/bitwarden/passwordless-python
 
 [poetry]:https://python-poetry.org/docs/#installation
+[corepack]:https://nodejs.org/api/corepack.html
